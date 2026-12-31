@@ -2,9 +2,9 @@
 
 [![npm version](https://img.shields.io/npm/v/@overpunch/sanity-delete-unused-assets.svg)](https://www.npmjs.com/package/@overpunch/sanity-delete-unused-assets)
 [![license](https://img.shields.io/npm/l/@overpunch/sanity-delete-unused-assets.svg)](https://www.npmjs.com/package/@overpunch/sanity-delete-unused-assets)
-[![Sanity Studio v3–v6](https://img.shields.io/badge/Sanity%20Studio-v3%20%E2%80%93%20v6-f03e2f.svg)](https://www.sanity.io/)
+[![Sanity Studio v6.27–v7](https://img.shields.io/badge/Sanity%20Studio-v6.27%20%E2%80%93%20v7-f03e2f.svg)](https://www.sanity.io/)
 
-An asset cleanup utility component for Sanity Studio that identifies and permanently removes **unused** assets (images and files no longer referenced by any document) to reclaim storage. It also reports total storage usage and finds duplicate filenames. Renders with native Sanity UI components (via a compat layer, so it looks native on Studio v3 through v6).
+An asset cleanup utility component for Sanity Studio that identifies and permanently removes **unused** assets (images and files no longer referenced by any document) to reclaim storage. It also reports total storage usage and finds duplicate filenames. Renders with native Sanity UI components (via a compat layer, so it looks native on Studio v6.27 and later, including v7).
 
 > ⚠️ **This tool deletes data permanently.** Deleting a Sanity asset is **irreversible** from the Studio. Read the [Safety & irreversibility](#safety--irreversibility) section before running it against a real dataset.
 
@@ -36,7 +36,7 @@ The component runs a single GROQ query for every image/file asset, counts how ma
 - 🧬 **Duplicate detection** — groups assets that share the same original filename
 - 🎯 **Filtering** — narrow the scan by asset type, age, exclude patterns, and a max count
 - 🛡️ **Safety controls** — `dryRun` preview, `excludePatterns`, and batch processing
-- 📱 **Native Studio look** — renders with Sanity UI components through a compat layer, so one build fits naturally inside a Studio tool or pane on **v3 through v6**
+- 📱 **Native Studio look** — renders with Sanity UI components through a compat layer, so one build fits naturally inside a Studio tool or pane on **v6.27 and later, including v7**
 
 ## Installation
 
@@ -170,20 +170,24 @@ The component surfaces storage metrics alongside cleanup:
 ## Requirements
 
 This package declares the following peer dependencies — **one build supports Sanity
-Studio v3, v4, v5 and v6**:
+Studio v6.27 and later, including v7**:
 
 | Peer | Declared range | Meaning |
 |------|----------------|---------|
-| `sanity` | `>=3 <7` | Studio v3 through v6 |
-| `@sanity/ui` | `>=2 <5` | v2, v3, v4 — see the note below, `<5` is **not** a mistake |
-| `@sanity/icons` | `>=2 <6` | v2 through v5 |
-| `react` | `^18.0.0 \|\| ^19.0.0` | React 18 or 19 |
+| `sanity` | `^6.27.0 \|\| ^7.0.0` | Studio v6.27 and later, including v7 |
+| `react` | `^19.2.2` | React 19.2.2 or later, as Studio v6 and v7 require |
 
-> **`@sanity/ui` is capped below v5 on purpose.** Studio v6 ships **`@sanity/ui` v4**,
-> not v5, so `>=2 <5` is the correct range for a v6 Studio. It reads like a bug at a
+It also needs Node.js 22.12 or later.
+
+`@sanity/ui` (`^4.4.16`) and `@sanity/icons` (`^5.4.1`) are regular `dependencies`, not
+peers. Studio v6 and v7 ship `@sanity/ui` v4 and `@sanity/icons` v5, so they deduplicate
+with the Studio's own copies.
+
+> **`@sanity/ui` stays on v4 on purpose.** Studio v6 and v7 ship **`@sanity/ui` v4**,
+> not v5, so `^4.4.16` is the correct range. It reads like a bug at a
 > glance; it isn't.
 
-### How one build spans four Studio majors
+### How one build spans Studio majors
 
 Two upstream breaking changes make naive imports fail across these majors:
 
@@ -217,7 +221,7 @@ component and icon routes through
 [`@overpunch/sanity-ui-compat`](https://www.npmjs.com/package/@overpunch/sanity-ui-compat),
 which resolves the *installed* namespace at runtime and picks the right root-or-subpath
 location per major. That indirection — not a version-matrix build — is what makes a
-single artifact work on v3 through v6.
+single artifact work on v6 and v7.
 
 `sanity-ui-compat` is a regular `dependencies` entry and is **bundled into this
 package's `dist`**, so there is nothing extra for you to install.
@@ -231,7 +235,7 @@ package's `dist`**, so there is nothing extra for you to install.
 
 ### Verification status
 
-v3–v6 support rests on the declared peer ranges, green builds, and use in **three
+v6 support rests on the declared peer ranges, green builds, and use in **three
 in-house Liiift Studio Studios**. It has **not** been exercised broadly in a running
 Sanity 6 Studio beyond those. Treat v6 as supported-and-believed-good rather than
 extensively field-tested, and please file an issue if you hit a gap.
@@ -254,7 +258,7 @@ npm run capture   # renders assets/data-flow.svg via @mermaid-js/mermaid-cli
 ## Part of the Liiift Sanity Tools suite
 
 One of a family of Sanity Studio utilities by [Liiift Studio](https://overpunch.ca), all
-sharing the same v3–v6 compat approach:
+sharing the same compat approach:
 
 | Package | Does |
 |---|---|
